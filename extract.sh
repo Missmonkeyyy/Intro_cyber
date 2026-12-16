@@ -29,18 +29,19 @@ elif [[ "$ARCHIVE" == *.xz ]]; then
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
     echo "decompressing with bzip2"
-
+    unbzip2 $ARCHIVE
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
     echo "decompressing with zip"
-
+    unzip $ARCHIVE
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
     echo "decompressing with tar"
-
+    untar $ARCHIVE
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1
 fi
 
 # TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
+    md5sum -c $HASH
