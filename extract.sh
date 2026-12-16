@@ -29,7 +29,7 @@ elif [[ "$ARCHIVE" == *.xz ]]; then
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
     echo "decompressing with bzip2"
-    unbzip2 $ARCHIVE
+    bzip2 -d $ARCHIVE
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
     echo "decompressing with zip"
@@ -37,7 +37,7 @@ elif [[ "$ARCHIVE" == *.zip ]]; then
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
     echo "decompressing with tar"
-    untar $ARCHIVE
+    tar -xzvf $ARCHIVE
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1
